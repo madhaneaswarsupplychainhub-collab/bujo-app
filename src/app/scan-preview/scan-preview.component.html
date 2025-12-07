@@ -1,0 +1,24 @@
+<!-- src/app/scan-preview/scan-preview.component.html -->
+<mat-card>
+  <mat-card-title>Scan Preview</mat-card-title>
+  <mat-card-content>
+    <div class="preview-area" *ngIf="previewSrc; else emptyBlock">
+      <div class="img-wrapper">
+        <img #imgEl [src]="previewSrc" alt="Scan preview" (load)="applyTransform()" />
+      </div>
+      <div class="controls">
+        <button mat-mini-fab (click)="zoomIn()" aria-label="Zoom in"><mat-icon>zoom_in</mat-icon></button>
+        <button mat-mini-fab (click)="zoomOut()" aria-label="Zoom out"><mat-icon>zoom_out</mat-icon></button>
+        <button mat-mini-fab (click)="rotateLeft()" aria-label="Rotate left"><mat-icon>rotate_left</mat-icon></button>
+        <button mat-mini-fab (click)="rotateRight()" aria-label="Rotate right"><mat-icon>rotate_right</mat-icon></button>
+        <button mat-mini-fab (click)="resetView()" aria-label="Reset view"><mat-icon>refresh</mat-icon></button>
+      </div>
+    </div>
+
+    <ng-template #emptyBlock>
+      <div class="empty-preview">
+        <p>No preview loaded. Upload an image to preview the scanned page here.</p>
+      </div>
+    </ng-template>
+  </mat-card-content>
+</mat-card>

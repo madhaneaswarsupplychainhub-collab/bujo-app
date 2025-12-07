@@ -1,0 +1,83 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+:root {
+  @include mat.all-component-themes(mat.define-theme((
+    color: (
+      theme-type: light
+    ),
+  )));
+}
+
+.dark-theme {
+  @include mat.all-component-themes(mat.define-theme((
+    color: (
+      theme-type: dark
+    ),
+  )));
+}
+
+/* Base CSS variables - used by our custom UI */
+:root {
+  --bg: #fafafa;
+  --card-bg: #fff;
+  --text: #111;
+  --muted: rgba(0,0,0,0.6);
+  --primary: #1976d2;
+  --surface-contrast: rgba(0,0,0,0.06);
+}
+
+/* Dark theme overrides */
+body.dark-theme {
+  --bg: #121212;
+  --card-bg: #1e1e1e;
+  --text: #eaeaea;
+  --muted: rgba(255,255,255,0.6);
+  --primary: #90caf9;
+  --surface-contrast: rgba(255,255,255,0.04);
+}
+
+body.light-theme {
+  /* ensure explicit for clarity */
+  --bg: #fafafa;
+  --card-bg: #fff;
+  --text: #111;
+  --muted: rgba(0,0,0,0.6);
+  --primary: #1976d2;
+  --surface-contrast: rgba(0,0,0,0.06);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Material card & toolbar tweaks */
+.mat-card {
+  background: var(--card-bg) !important;
+  color: var(--text) !important;
+}
+.mat-toolbar {
+  background: linear-gradient(90deg, var(--primary), rgba(0,0,0,0.04));
+  color: white;
+}
+
+.mat-list .mat-list-item {
+  background: transparent;
+}
+
+/* simple button focus */
+button:focus { outline: 2px dashed rgba(0,0,0,0.08); outline-offset: 2px; }
+
+* {
+  box-sizing: border-box;
+}
+
+/* small responsive adjustment */
+@media (max-width: 900px) {
+  .home-grid { grid-template-columns: 1fr; }
+}

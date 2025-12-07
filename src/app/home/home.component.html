@@ -1,0 +1,101 @@
+<div class="home-wrapper">
+
+  <!-- LEFT -->
+  <div class="left-pane">
+
+    <!-- Upload -->
+    <mat-card class="glass-card upload-card">
+      <mat-card-header>
+        <mat-card-title>Scan Handwritten BuJo Page</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <label class="upload-box">
+          <input
+            type="file"
+            accept="image/*"
+            capture="environment"
+            (change)="onFileSelected($event)"
+          />
+          <mat-icon fontIcon="cloud_upload"></mat-icon>
+          <span>Upload / Capture Image</span>
+          <p class="hint">Clear photo ensures better recognition.</p>
+        </label>
+      </mat-card-content>
+    </mat-card>
+
+
+    <!-- Preview -->
+    <mat-card class="glass-card preview-card">
+      <mat-card-header>
+        <mat-card-title>Scan Preview</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="preview-content">
+        <scan-preview></scan-preview>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-pane">
+
+    <!-- Add Task -->
+    <mat-card class="glass-card">
+      <mat-card-header>
+        <mat-card-title>Create New Task</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Task Title</mat-label>
+          <input matInput [(ngModel)]="newTask" />
+        </mat-form-field>
+
+        <div class="action-row">
+          <button mat-flat-button color="primary" class="action-btn">Add Task</button>
+          <button mat-stroked-button color="primary" class="action-btn">Refresh</button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Task List -->
+    <div class="task-grid" *ngIf="tasks.length > 0">
+      <div class="task-card" *ngFor="let t of tasks">
+
+        <!-- Title + Status Badge -->
+        <div class="task-header">
+          <span class="task-title">{{ t.title }}</span>
+
+          <span class="status-badge" 
+                [ngClass]="t.status">
+            {{ t.status }}
+          </span>
+        </div>
+
+        <!-- Actions -->
+        <div class="task-footer">
+          <mat-select [value]="t.status" (selectionChange)="updateStatus(t, $event.value)">
+            <mat-option value="pending">Pending</mat-option>
+            <mat-option value="in-progress">In Progress</mat-option>
+            <mat-option value="completed">Completed</mat-option>
+          </mat-select>
+
+          <button mat-icon-button color="warn" (click)="deleteTask(t.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="tasks.length === 0" class="empty-state">
+      <mat-icon>hourglass_empty</mat-icon>
+      <p>No tasks yet</p>
+    </div>
+
+
+  </div>
+
+</div>
